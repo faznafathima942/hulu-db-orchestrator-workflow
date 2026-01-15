@@ -1,26 +1,42 @@
-# hulu-db-orchestrator-workflow
-
-## HULU – DB Orchestrator Agent Workflow
-
-```mermaid
 flowchart TD
-    A[Gmail Alias<br/>Incoming Emails<br/>(Requests / Revisions / Closures)]
+    A["Gmail Alias
+Incoming Emails
+(Requests / Revisions / Closures)"]
 
-    B[AI DB Orchestrator Agent<br/><br/>• NLP Parsing<br/>• Field Extraction<br/>• Task Classification<br/>• Region Mapping<br/>• TAT Calculation]
+    B["AI DB Orchestrator Agent
 
-    C{Is there an EXISTING ACTIVE task<br/>with same Task Name + Order ID?<br/>(Status ≠ Completed)}
+• NLP Parsing
+• Field Extraction
+• Task Classification
+• Region Mapping
+• TAT Calculation"]
 
-    D[Update Existing DASL Row]
+    C{"Is there an EXISTING ACTIVE task
+with same Task Name + Order ID?
+(Status ≠ Completed)"}
 
-    E[Create NEW DASL Row<br/><br/>• Same Task Name & Order ID<br/>• Status = Yet to Pick<br/>• New Ticket Received Date]
+    D["Update Existing DASL Row"]
 
-    F[DASL Master Dashboard<br/><br/>Single Source of Truth<br/>Planner-Owned Status Updates]
+    E["Create NEW DASL Row
+• Same Task Name & Order ID
+• Status = Yet to Pick
+• New Ticket Received Date"]
 
-    G[Internal QA & Error Tracker<br/><br/>Automated Push]
+    F["DASL Master Dashboard
+Single Source of Truth
+Planner-Owned Status Updates"]
 
-    H[Utilization Engine<br/><br/>• Task-Level UT<br/>• Non-Task UT<br/>• Planner & Pod Metrics]
+    G["Internal QA & Error Tracker
+Automated Push
+(Status = Pending for QA)"]
 
-    I[KPI & Scorecard Dashboards<br/><br/>SLA • Productivity • Quality]
+    H["Utilization Engine
+• Task-Level UT
+• Non-Task UT
+(Status = Completed)"]
+
+    I["KPI & Scorecard Dashboards
+SLA • Productivity • Quality"]
 
     A --> B
     B --> C
@@ -31,8 +47,8 @@ flowchart TD
     D --> F
     E --> F
 
-    F -- Status = Pending for QA --> G
-    G -- Real-time Sync --> F
+    F -->|Status = Pending for QA| G
+    G -->|Real-time Sync| F
 
-    F -- Status = Completed --> H
+    F -->|Status = Completed| H
     H --> I
